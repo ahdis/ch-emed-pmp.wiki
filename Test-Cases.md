@@ -28,7 +28,9 @@
 
 ### COMMENT
 * CH EMED PMP UC
-   * [1-1-MTP-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html)
-   * [2-2-PADV-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-2-PADVDafalgan.json.html): la patiente n’a pas pris le médicament car pas nécessaire, le Voltarène émulgel a fait son effet
-   * : _TBD with updated ids_
+   * [1-1-MTP-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html) (Dr Rochat)
+   * [2-2-PADV-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-2-PADVDafalgan.json.html) (Pharmacien Pharm): la patiente n’a pas pris le médicament car pas nécessaire, le Voltarène émulgel a fait son effet
+   * _TBD -> [#12](https://github.com/ahdis/ch-emed-pmp/issues/12)_
+   * see [Medication Cards](https://user-images.githubusercontent.com/32767151/175043499-fba467e0-54b0-4ec8-b3a5-f01249182485.png)
+
 
