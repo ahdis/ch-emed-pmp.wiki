@@ -22,7 +22,7 @@
 * CH EMED PMP UC
    * [1-3-MTP-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-3-MTPTemesta.json.html)
    * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): stopp medication
-   * _TBD -> [#15](https://github.com/ahdis/ch-emed-pmp/issues/15)_
+   * works
 
 ## Adding a comment on an existing medication
 
