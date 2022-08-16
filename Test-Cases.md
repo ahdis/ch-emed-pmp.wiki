@@ -8,7 +8,10 @@ Testing of the use cases specified in the Implementation Guides [CH EMED PMP](ht
 **Test protocol:**   
 Use Case | Adding a medication (MTP) | Modifying an existing medication (PADV) | Medication Card document
 --- | --- | --- | --- 
-x | x | x | x
+UC 1: Pre-existing treatment | [MTP Reniten](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-0-1-MTPReniten.json.html) ([location](https://test.ahdis.ch/mag-pmp/camel/xdsretrieve?uniqueId=urn:uuid:d2e0f770-4e80-4fd4-81ea-0e0ce11ee62d&repositoryUniqueId=2.999.756.42.1)) | - | x
+UC 1: Pre-existing treatment | [MTP Zocor](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-0-2-MTPZocor.json.html) ([location](https://test.ahdis.ch/mag-pmp/camel/xdsretrieve?uniqueId=urn:uuid:a00d6154-9ca5-450d-a231-a709726b0cb6&repositoryUniqueId=2.999.756.42.1))| - | x
+UC 1: Pre-existing treatment | [MTP Aspirin](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-0-3-MTPAspirin.json.html) ([location](https://test.ahdis.ch/mag-pmp/camel/xdsretrieve?uniqueId=urn:uuid:87e4436c-e396-4aac-8990-a91b0c707e56&repositoryUniqueId=2.999.756.42.1)) | - | x
+
 
 
 
