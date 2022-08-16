@@ -1,4 +1,16 @@
-# Pharmaceutical Advice document
+Testing of the use cases specified in the Implementation Guides [CH EMED PMP](http://build.fhir.org/ig/ahdis/ch-emed-pmp/usecase-french.html) and [CH EMED](http://build.fhir.org/ig/hl7ch/ch-emed/usecase-french.html) is described below.
+
+**Test environment:**   
+* Using CARA PMP with Mobile Access Gateway and Matchbox: https://test.ahdis.ch/matchbox/#/mag
+* Patient: MAGMED011 (Trong Sang NEFF-WINGEIER, 1987-10-08), MPI-ID: e7963774-9098-445f-9cab-5d52234b52c3
+* HCP: Login with HIN 
+
+**Test protocol:**   
+Use Case | Adding a medication (MTP) | Modifying an existing medication (PADV) | Medication Card document
+--- | --- | --- | --- 
+x | x | x | x
+
+
 
 ## Modifying an existing medication
 
