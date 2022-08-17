@@ -69,8 +69,7 @@ In order to test different cases described in the use cases of the implementatio
       * IG issue: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
-   * 🛑 Error: `"text": "The document '209f5ae1-e7ef-4912-9a44-473722259efc' is not valid: Schematron error: {[[Text@0x7f0f25ae: content=[(MedicationTreatmentPlanEntryContentModule): choice (hl7:templateId[@root='1.3.6.1.4.1.19376.1.5.3.1.4.7.1']  or  hl7:templateId[@root='1.3.6.1.4.1.19376.1.5.3.1.4.8']  or  hl7:templateId[@root='1.3.6.1.4.1.19376.1.5.3.1.4.9']) does not contain enough elements [min 1x]]]; fpi=null; icon=null; lang=null; see=null; space=null]} in {/hl7:ClinicalDocument/hl7:component/hl7:structuredBody/hl7:component/hl7:section/hl7:entry/hl7:substanceAdministration}."`
-   * See also [issue #17](https://github.com/ahdis/ch-emed-pmp/issues/17)
+   * 🛑 Issues: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) & [#17](https://github.com/ahdis/ch-emed-pmp/issues/17)
 
 
 ## Modifying an existing medication
