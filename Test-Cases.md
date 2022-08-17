@@ -55,7 +55,6 @@ In order to test different cases described in the use cases of the implementatio
       * Check for the *"Voie et localisation: Voie orale"*
 
 ### Reserve medication
-* 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 * CH EMED PMP - UC 1: MTP Dafalgan with **dosage structured normal** (document same as above)
    * 'Provide and Register' 
    * 'Medication Card' & 'Transform To FHIR'
@@ -70,7 +69,7 @@ In order to test different cases described in the use cases of the implementatio
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
    * 🛑 Issues: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) & [#17](https://github.com/ahdis/ch-emed-pmp/issues/17)
-
+* 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 
 ## Modifying an existing medication
 
