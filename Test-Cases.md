@@ -68,7 +68,7 @@ In order to test different cases described in the use cases of the implementatio
       * IG issue: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
-   * 🛑 Issues: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) & [#17](https://github.com/ahdis/ch-emed-pmp/issues/17)
+   * 🛑 Issues: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) unstructured dosage: 'in reserve' & [#17](https://github.com/ahdis/ch-emed-pmp/issues/17) mapping 'in reserve'
 * 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 
 ## Modifying an existing medication
@@ -77,27 +77,31 @@ In order to test different cases described in the use cases of the implementatio
 * CH EMED - UC Step 1-1 and PADV description: **change posology**
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html): 0.5-0-0-0
    * [1-x-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-PharmaceuticalAdvice-ChangeDosage.json.html): 1-0-0-0
-   * compare both Medication Cards (PDF) and check if the dosage changed, see [example](https://user-images.githubusercontent.com/32767151/174988092-c5fe6bed-d5cd-43bf-964f-5d005f14748c.png)
+   * compare both Medication Cards (PDF) and check if the dosage has changed, see [example](https://user-images.githubusercontent.com/32767151/174988092-c5fe6bed-d5cd-43bf-964f-5d005f14748c.png)
 * CH EMED PMP - UC 1: **change posology**
    * [3-1-MTP-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-1-MTPCetirizine.json.html): 0-0-1-0
    * [3-2-PADV-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-2-PADVCetirizine.json.html): 1-0-1-0
-   * compare both Medication Card documents (PDF) and check if the dosage changed, see [example](https://user-images.githubusercontent.com/32767151/175040613-617a225b-6ac3-4889-959c-244e57e93c25.png)
+   * compare both Medication Card documents (PDF) and check if the dosage has changed, see [example](https://user-images.githubusercontent.com/32767151/175040613-617a225b-6ac3-4889-959c-244e57e93c25.png)
 * CH EMED PMP - UC 3: Change in the **future** due to wrong posology
    * [MTP PASPERTIN 7d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3d-MTPPaspertin.json.html): 0-0-0-1
    * [PADV PASPERTIN 7d (CHANGE)](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3e-PADVPaspertin.json.html): 1-0-0-0
    * 🛑 Issue: [#20](https://github.com/ahdis/ch-emed-pmp/issues/20) repeatNumber
 
 ### CANCEL
-* CH EMED UC
+* CH EMED - UC Step 1-1 and 2-2
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html)
-   * [2-2-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): stopp medication
-   * works, see [Medication Cards](https://user-images.githubusercontent.com/32767151/174990454-366d4934-e3d3-4355-b8bc-5d4021b02dff.png)
-* CH EMED PMP UC
+   * [2-2-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): **stopp medication**
+   * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/174990454-366d4934-e3d3-4355-b8bc-5d4021b02dff.png)
+* CH EMED PMP - UC 1
    * [1-3-MTP-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-3-MTPTemesta.json.html)
-   * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): stopp medication
-   * works
-
-* Change in the **future **due to wrong duration
+   * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): **stopp medication**
+   * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/185153294-cf5e0afc-5694-45ae-8b4b-81845aea34cf.png)
+   * search in the Medication List document (FHIR) for the comment: "selon téléphone avec le médecin, arrêter le traitement car inefficace"
+* CH EMED PMP - UC 3: Change in the **future** due to wrong duration
+   * [MTP SINTROM 7d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3a-MTPSintrom.json.html): 7 days
+   * [PADV SINTROM 7d (CANCEL](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3b-PADVSintrom.json.html): stopp due wrong duration
+   * [MTP SINTROM 10d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3c-MTPSintrom.json.html): new with 10 days
+   * 🛑 Issue: [#16](https://github.com/ahdis/ch-emed-pmp/issues/16) unstructured dosage: start/end date
 
 ## Adding a comment on an existing medication
 
