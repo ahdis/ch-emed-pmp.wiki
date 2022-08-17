@@ -8,7 +8,7 @@ In order to test different cases described in the use cases of the implementatio
 
 ## Adding a medication
 
-### Different dosages
+### MTP: Different dosages
 * CH EMED PMP - UC 1: [MTP Voltaren](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-2-MTPVoltaren.json.html) with **structured dosage normal (1-1-1-1)**
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
@@ -22,7 +22,7 @@ In order to test different cases described in the use cases of the implementatio
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the dosage text: *"Prendre 10 gouttes le soir ..."*
 
-### Start-/end dates
+### MTP: Start-/end dates
 * CH EMED PMP - UC 1: MTP Voltaren with **start and end date** (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR'
@@ -36,25 +36,25 @@ In order to test different cases described in the use cases of the implementatio
    * 'Medication Card' & 'Transform To FHIR'
       * Check for date in MedicationStatement.informationSource.extension:ch-ext-epr-time (no start/end date in MedicationStatement.dosage.timing.repeat.boundsPeriod)
 
-### Reason
+### MTP: Reason
 * CH EMED PMP - UC 1: MTP Similasan (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Raison du traitement: insomnies"*
 
-### Patient instructions 
+### MTP: Patient instructions 
 * CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Instructions de médication: bei einem Juckreizanfall"*
 
-### Route of administration
+### MTP: Route of administration
 * CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Voie et localisation: Voie orale"*
 
-### Reserve medication
+### MTP: Reserve medication
 * CH EMED PMP - UC 1: MTP Dafalgan with **dosage structured normal** (document same as above)
    * 'Provide and Register' 
    * 'Medication Card' & 'Transform To FHIR'
@@ -73,7 +73,7 @@ In order to test different cases described in the use cases of the implementatio
 
 ## Modifying an existing medication
 
-### CHANGE
+### PADV: CHANGE
 * CH EMED - UC Step 1-1 and PADV description: **change posology**
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html): 0.5-0-0-0
    * [1-x-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-PharmaceuticalAdvice-ChangeDosage.json.html): 1-0-0-0
@@ -87,14 +87,14 @@ In order to test different cases described in the use cases of the implementatio
    * [PADV PASPERTIN 7d (CHANGE)](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3e-PADVPaspertin.json.html): 1-0-0-0
    * 🛑 Issue: [#20](https://github.com/ahdis/ch-emed-pmp/issues/20) repeatNumber
 
-### CANCEL
-* CH EMED - UC Step 1-1 and 2-2
+### PADV: CANCEL
+* CH EMED - UC Step 1-1 and 2-2: **stopp medication**
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html)
-   * [2-2-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): **stopp medication**
+   * [2-2-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): stopped
    * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/174990454-366d4934-e3d3-4355-b8bc-5d4021b02dff.png)
-* CH EMED PMP - UC 1
+* CH EMED PMP - UC 1: **stopp medication**
    * [1-3-MTP-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-3-MTPTemesta.json.html)
-   * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): **stopp medication**
+   * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): stopped
    * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/185153294-cf5e0afc-5694-45ae-8b4b-81845aea34cf.png)
    * search in the Medication List document (FHIR) for the comment: "selon téléphone avec le médecin, arrêter le traitement car inefficace"
 * CH EMED PMP - UC 3: Change in the **future** due to wrong duration
@@ -105,11 +105,12 @@ In order to test different cases described in the use cases of the implementatio
 
 ## Adding a comment on an existing medication
 
-### COMMENT
-* CH EMED PMP UC
+### PADV: COMMENT
+* CH EMED PMP - UC 1
    * [1-1-MTP-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html) (Dr Rochat)
    * [2-2-PADV-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-2-PADVDafalgan.json.html) (Pharmacien Pharm): la patiente n’a pas pris le médicament car pas nécessaire, le Voltarène émulgel a fait son effet
-   * works, see [Medication Cards](https://user-images.githubusercontent.com/32767151/175043499-fba467e0-54b0-4ec8-b3a5-f01249182485.png)
+   * compare both Medication Card documents (PDF) and check if the author of the medical decision has changed and the comment is added, see [example](https://user-images.githubusercontent.com/32767151/185157182-a466e5e3-964b-4f04-aa2a-b334308068ea.png)
+
 
 
 
