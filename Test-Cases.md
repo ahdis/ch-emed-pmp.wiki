@@ -65,7 +65,8 @@ In order to test different cases described in the use cases of the implementatio
       * Check both MedicationStatement.dosage for element: `"asNeededBoolean": true`
 * CH EMED PMP - UC 1: [MTP Dermed](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-3-MTPDermed.json.html) with **dosage unstructured**
    * Add manually the element `"asNeededBoolean": true` to MedicationStatement.dosage
-      * IG issue: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
+      * IG: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
+      * 🛑 Issue: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) allow 'in reserve' in unstructured dosage (-> [CH EMED issue #117](https://github.com/hl7ch/ch-emed/issues/117))
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
 * 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
