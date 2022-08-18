@@ -68,7 +68,6 @@ In order to test different cases described in the use cases of the implementatio
       * IG issue: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
-   * 🛑 Issues: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) unstructured dosage: 'in reserve' & [#17](https://github.com/ahdis/ch-emed-pmp/issues/17) mapping 'in reserve'
 * 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 
 ## Modifying an existing medication
