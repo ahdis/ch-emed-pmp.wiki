@@ -85,7 +85,7 @@ In order to test different cases described in the use cases of the implementatio
 * CH EMED PMP - UC 3: Change in the **future** due to wrong posology
    * [MTP PASPERTIN 7d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3d-MTPPaspertin.json.html): 0-0-0-1
    * [PADV PASPERTIN 7d (CHANGE)](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3e-PADVPaspertin.json.html): 1-0-0-0
-   * 🛑 Issue: [#20](https://github.com/ahdis/ch-emed-pmp/issues/20) repeatNumber
+   * compare both Medication Card documents (PDF) and check if the dosage has changed (1 dose Nuit -> 1 dose Matin)
 
 ### PADV: CANCEL
 * CH EMED - UC Step 1-1 and 2-2: **stopp medication**
