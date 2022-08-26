@@ -6,23 +6,23 @@ In order to test different cases described in the use cases of the implementatio
 * Note: Do NOT delete this document: NEFF-WINGEIER-appc.xml - text/xml - urn:ihe:iti:appc:2016:consent
 
 
-## Adding a medication
+## 1. Adding a medication
 
-### MTP: Different dosages
-* CH EMED PMP - UC 1: [MTP Voltaren](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-2-MTPVoltaren.json.html) with **structured dosage normal (1-1-1-1)**
+### 1.1 MTP: Different dosages
+* 1.1.1 CH EMED PMP - UC 1: [MTP Voltaren](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-2-MTPVoltaren.json.html) with **structured dosage normal (1-1-1-1)**
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the dosage: Matin/Midi/Soir/Nuit = 1 dose
-* CH EMED PMP - UC 2: [MTP Hydrocortison](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2i-MTPHydrocortisone.json.html) with **structured dosage split (0.5-0-1-0)**
+* 1.1.2 CH EMED PMP - UC 2: [MTP Hydrocortison](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2i-MTPHydrocortisone.json.html) with **structured dosage split (0.5-0-1-0)**
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the dosage: Matin = 0.5 comprimé & Soir = 1 comprimé
-* CH EMED PMP - UC 1: [MTP Similasan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-3-MTPSimilasan.json.html) with **unstructured dosage (special dosage)**
+* 1.1.3 CH EMED PMP - UC 1: [MTP Similasan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-3-MTPSimilasan.json.html) with **unstructured dosage (special dosage)**
    * 'Provide and Register'*
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the dosage text: *"Prendre 10 gouttes le soir ..."*
 
-### MTP: Start-/end dates
+### 1.2 MTP: Start-/end dates
 * CH EMED PMP - UC 1: MTP Voltaren with **start and end date** (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR'
@@ -36,25 +36,25 @@ In order to test different cases described in the use cases of the implementatio
    * 'Medication Card' & 'Transform To FHIR'
       * Check for date in MedicationStatement.informationSource.extension:ch-ext-epr-time (no start/end date in MedicationStatement.dosage.timing.repeat.boundsPeriod)
 
-### MTP: Reason
+### 1.3 MTP: Reason
 * CH EMED PMP - UC 1: MTP Similasan (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Raison du traitement: insomnies"*
 
-### MTP: Patient instructions 
+### 1.4 MTP: Patient instructions 
 * CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Instructions de médication: bei einem Juckreizanfall"*
 
-### MTP: Route of administration
+### 1.5 MTP: Route of administration
 * CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Voie et localisation: Voie orale"*
 
-### MTP: Reserve medication
+### 1.6 MTP: Reserve medication
 * CH EMED PMP - UC 1: MTP Dafalgan with **dosage structured normal** (document same as above)
    * 'Provide and Register' 
    * 'Medication Card' & 'Transform To FHIR'
@@ -71,9 +71,9 @@ In order to test different cases described in the use cases of the implementatio
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
 * 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 
-## Modifying an existing medication
+## 2. Modifying an existing medication
 
-### PADV: CHANGE
+### 2.1 PADV: CHANGE
 * CH EMED - UC Step 1-1 and PADV description: **change posology**
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html): 0.5-0-0-0
    * [1-x-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-PharmaceuticalAdvice-ChangeDosage.json.html): 1-0-0-0
@@ -87,7 +87,7 @@ In order to test different cases described in the use cases of the implementatio
    * [PADV PASPERTIN 7d (CHANGE)](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3e-PADVPaspertin.json.html): 1-0-0-0
    * compare both Medication Card documents (PDF) and check if the dosage has changed (1 dose Nuit -> 1 dose Matin)
 
-### PADV: CANCEL
+### 2.2 PADV: CANCEL
 * CH EMED - UC Step 1-1 and 2-2: **stopp medication**
    * [1-1-MTP-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html)
    * [2-2-PADV-Triatec](http://build.fhir.org/ig/hl7ch/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): stopped
@@ -103,9 +103,9 @@ In order to test different cases described in the use cases of the implementatio
    * [MTP SINTROM 10d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3c-MTPSintrom.json.html): new with 10 days
    * 🛑 Issue: [#16](https://github.com/ahdis/ch-emed-pmp/issues/16) unstructured dosage: start/end date
 
-## Adding a comment on an existing medication
+## 3. Adding a comment on an existing medication
 
-### PADV: COMMENT
+### 3.1 PADV: COMMENT
 * CH EMED PMP - UC 1
    * [1-1-MTP-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html) (Dr Rochat)
    * [2-2-PADV-Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-2-PADVDafalgan.json.html) (Pharmacien Pharm): la patiente n’a pas pris le médicament car pas nécessaire, le Voltarène émulgel a fait son effet
