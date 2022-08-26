@@ -23,53 +23,53 @@ In order to test different cases described in the use cases of the implementatio
       * Check for the dosage text: *"Prendre 10 gouttes le soir ..."*
 
 ### 1.2 MTP: Start-/end dates
-* CH EMED PMP - UC 1: MTP Voltaren with **start and end date** (document same as above)
+* 1.2.1 CH EMED PMP - UC 1: MTP Voltaren with **start and end date** (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR'
       * Check for both dates in MedicationStatement.dosage.timing.repeat.boundsPeriod.start/end
-* CH EMED PMP - UC 2: [MTP Aspirin](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2c-MTPAspirin.json.html) with **unknown end date**
+* 1.2.2 CH EMED PMP - UC 2: [MTP Aspirin](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2c-MTPAspirin.json.html) with **unknown end date**
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR'
       * Check for start date in MedicationStatement.dosage.timing.repeat.boundsPeriod.start (no end date!)
-* CH EMED PMP - UC 1: [MTP Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html) with **no explicit defined start/end date**
+* 1.2.3 CH EMED PMP - UC 1: [MTP Dafalgan](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-1-MTPDafalgan.json.html) with **no explicit defined start/end date**
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR'
       * Check for date in MedicationStatement.informationSource.extension:ch-ext-epr-time (no start/end date in MedicationStatement.dosage.timing.repeat.boundsPeriod)
 
 ### 1.3 MTP: Reason
-* CH EMED PMP - UC 1: MTP Similasan (document same as above)
+* 1.3.1 CH EMED PMP - UC 1: MTP Similasan (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Raison du traitement: insomnies"*
 
 ### 1.4 MTP: Patient instructions 
-* CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
+* 1.4.1 CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Instructions de médication: bei einem Juckreizanfall"*
 
 ### 1.5 MTP: Route of administration
-* CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
+* 1.5.1 CH EMED PMP - UC 2: MTP Hydrocortison (document same as above)
    * 'Provide and Register'
    * 'Medication Card' & 'Transform To FHIR' & 'Pdf'
       * Check for the *"Voie et localisation: Voie orale"*
 
 ### 1.6 MTP: Reserve medication
-* CH EMED PMP - UC 1: MTP Dafalgan with **dosage structured normal** (document same as above)
+* 1.6.1 CH EMED PMP - UC 1: MTP Dafalgan with **dosage structured normal** (document same as above)
    * 'Provide and Register' 
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
-* CH EMED PMP - UC 2: MTP Hydrocortison with **dosage structured split** (document same as above)
+* 1.6.2 CH EMED PMP - UC 2: MTP Hydrocortison with **dosage structured split** (document same as above)
    * 'Provide and Register' 
    * 'Medication Card' & 'Transform To FHIR'
       * Check both MedicationStatement.dosage for element: `"asNeededBoolean": true`
-* CH EMED PMP - UC 1: [MTP Dermed](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-3-MTPDermed.json.html) with **dosage unstructured**
+* 1.6.3 CH EMED PMP - UC 1: [MTP Dermed](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-3-MTPDermed.json.html) with **dosage unstructured**
    * Add manually the element `"asNeededBoolean": true` to MedicationStatement.dosage
       * IG: The element or path you referenced does not exist: dosage[nonstructured].asNeededBoolean
       * 🛑 Issue: [#19](https://github.com/ahdis/ch-emed-pmp/issues/19) allow 'in reserve' in unstructured dosage (-> [CH EMED issue #117](https://github.com/hl7ch/ch-emed/issues/117))
    * 'Medication Card' & 'Transform To FHIR'
       * Check MedicationStatement.dosage for element: `"asNeededBoolean": true`
-* 🟡 Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
+* 🟡 Note: Reserve medication is not currently provided in the Swiss exchange format, see [CH EMED issue #72](https://github.com/hl7ch/ch-emed/issues/72).
 
 ## 2. Modifying an existing medication
 
