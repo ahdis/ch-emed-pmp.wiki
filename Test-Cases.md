@@ -1,7 +1,7 @@
 In order to test different cases described in the use cases of the implementation guides [CH EMED PMP](http://build.fhir.org/ig/ahdis/ch-emed-pmp/usecase-french.html) and [CH EMED](http://build.fhir.org/ig/hl7ch/ch-emed/usecase-french.html), the following test cases shall be performed.
 
 **Test environment:**   
-* Using CARA PMP with Mobile Access Gateway and Matchbox: https://test.ahdis.ch/matchbox/#/mag
+* Using CARA PMP with Mobile Access Gateway and Matchbox: https://test.ahdis.ch/mag-pmp2/#/mag (https://test.ahdis.ch/mag-pmp2/fhir/)
 * Patient: MAGMED011 (Trong Sang NEFF-WINGEIER, 1987-10-08), MPI-ID: e7963774-9098-445f-9cab-5d52234b52c3
 * Note: Do NOT delete this document: NEFF-WINGEIER-appc.xml - text/xml - urn:ihe:iti:appc:2016:consent
 
