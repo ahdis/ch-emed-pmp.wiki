@@ -3,7 +3,9 @@ In order to test different cases described in the use cases of the implementatio
 **Test environment:**   
 * Using CARA PMP with Mobile Access Gateway and Matchbox: https://test.ahdis.ch/mag-pmp2/#/mag   
   (Settings -> MAG = https://test.ahdis.ch/mag-pmp2/fhir/)
-* Patient: MAGMED011 (Trong Sang NEFF-WINGEIER, 1987-10-08), MPI-ID: e7963774-9098-445f-9cab-5d52234b52c3
+* Patients: 
+   * MAGMED010 (Loris Bertrand PALOLA, 1995-05-23), MPI-ID: 68e0258d-20c6-4f6c-8740-00e9e0f0d29f
+   * MAGMED011 (Trong Sang NEFF-WINGEIER, 1987-10-08), MPI-ID: e7963774-9098-445f-9cab-5d52234b52c3
 * Note: Do NOT delete this document: NEFF-WINGEIER-appc.xml - text/xml - urn:ihe:iti:appc:2016:consent
 
 
