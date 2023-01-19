@@ -92,8 +92,8 @@ In order to test different cases described in the use cases of the implementatio
 
 ### 2.2 PADV: CANCEL
 * 2.2.1 CH EMED - UC Step 1-1 and 2-2: **stopp medication**
-   * [1-1-MTP-Triatec](http://fhir.ch/ig/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html) (Retested 17.01.2023)
-   * [2-2-PADV-Triatec](http://fhir.ch/ig/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): stopped (Retesting ongoing)
+   * [1-1-MTP-Triatec](http://fhir.ch/ig/ch-emed/Bundle-1-1-MedicationTreatmentPlan.json.html) (Retested 19.01.2023)
+   * [2-2-PADV-Triatec](http://fhir.ch/ig/ch-emed/Bundle-2-2-PharmaceuticalAdvice.json.html): stopped (Retested 19.01.2023)
    * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/174990454-366d4934-e3d3-4355-b8bc-5d4021b02dff.png)
 * 2.2.2 CH EMED PMP - UC 1: **stopp medication**
    * [1-3-MTP-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-3-MTPTemesta.json.html)
