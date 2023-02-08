@@ -82,8 +82,8 @@ In order to test different cases described in the use cases of the implementatio
    * [1-x-PADV-Triatec](http://fhir.ch/ig/ch-emed/Bundle-PharmaceuticalAdvice-ChangeDosage.json.html): 1-0-0-0 (Retested 13.01.2023)
    * compare both Medication Card documents (PDF) and check if the dosage has changed, see [example](https://user-images.githubusercontent.com/32767151/212261831-092eb586-f775-4662-9f40-d83556c080bb.png)
 * 2.1.2 CH EMED PMP - UC 1: **change posology**
-   * [3-1-MTP-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-1-MTPCetirizine.json.html): 0-0-1-0
-   * [3-2-PADV-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-2-PADVCetirizine.json.html): 1-0-1-0
+   * [3-1-MTP-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-1-MTPCetirizine.json.html): 0-0-1-0 (Retested 08.02.2023)
+   * [3-2-PADV-Cetirizine](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3-2-PADVCetirizine.json.html): 1-0-1-0 (Retested 08.02.2023)
    * compare both Medication Card documents (PDF) and check if the dosage has changed, see [example](https://user-images.githubusercontent.com/32767151/175040613-617a225b-6ac3-4889-959c-244e57e93c25.png)
 * 2.1.3 CH EMED PMP - UC 3: Change in the **future** due to wrong posology
    * [MTP PASPERTIN 7d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3d-MTPPaspertin.json.html): 0-0-0-1
