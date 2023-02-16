@@ -98,8 +98,8 @@ In order to test different cases described in the use cases of the implementatio
 * 2.2.2 CH EMED PMP - UC 1: **stopp medication**
    * [1-3-MTP-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-1-3-MTPTemesta.json.html)
    * [2-1-PADV-Temesta](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-2-1-PADVTemesta.json.html): stopped
-   * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/185153294-cf5e0afc-5694-45ae-8b4b-81845aea34cf.png) (Retested 14.02.2023 :white_check_mark:)
-   * search in the Medication List document (FHIR) for the comment: "selon téléphone avec le médecin, arrêter le traitement car inefficace" (Retested 14.02.2023 :white_check_mark:)
+   * compare both Medication Card documents (PDF) and check if the medication has stopped, see [example](https://user-images.githubusercontent.com/32767151/185153294-cf5e0afc-5694-45ae-8b4b-81845aea34cf.png) (Retested 16.02.2023 :white_check_mark:)
+   * search in the Medication List document (FHIR) for the comment: "selon téléphone avec le médecin, arrêter le traitement car inefficace" (Retested 16.02.2023 :white_check_mark:)
 * 2.2.3 CH EMED PMP - UC 3: Change in the **future** due to wrong duration
    * [MTP SINTROM 7d](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3a-MTPSintrom.json.html): 7 days
    * [PADV SINTROM 7d (CANCEL)](http://build.fhir.org/ig/ahdis/ch-emed-pmp/Bundle-3b-PADVSintrom.json.html): stopp due wrong duration
